@@ -2,7 +2,7 @@
 
 Reglas generales para archivos fuente Java (`.java`).
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/java-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/java-0.2.md`.
 
 ## 1. Indentación
 
@@ -122,7 +122,7 @@ La concatenación de strings lleva un espacio a cada lado de `+`: `"name: " + na
 
 ## 9. Comentarios
 
-- Los comentarios siguen `specs-0.1.md` §8. El rótulo es una sola línea sobre un grupo de miembros o un bloque (`//
+- Los comentarios siguen `specs-0.2.md` §8. El rótulo es una sola línea sobre un grupo de miembros o un bloque (`//
   Initialization`, `// Native bridge functions`).
 - Las anotaciones dirigidas a una herramienta (`@SuppressLint(...)`, `@Override`) no son comentarios y están permitidas.
 - Sin código comentado.

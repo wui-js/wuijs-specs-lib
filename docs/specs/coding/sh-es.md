@@ -3,7 +3,7 @@
 Reglas generales para scripts de shell. Aplican a todo archivo `.sh` del alcance del proyecto, tanto scripts ejecutables
 como archivos de biblioteca cargados con `.`.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/sh-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/sh-0.2.md`.
 
 ## 1. Cabecera
 
@@ -71,7 +71,7 @@ APP_NAME=$(getConfig "appName")
 command -v jq >/dev/null 2>&1 || { ... }
 ```
 
-Las directivas `# shellcheck ...` son sintaxis, no etiquetas (`specs-0.1.md` §8).
+Las directivas `# shellcheck ...` son sintaxis, no etiquetas (`specs-0.2.md` §8).
 
 ---
 

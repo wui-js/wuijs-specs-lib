@@ -7,8 +7,8 @@
 |                       | |
 | --------------------- | --- |
 | **Nombre librería**   | `wuijs-specs-lib` |
-| **Versión librería**  | `0.1.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-specs-lib/blob/main/docs/CHANGELOG-es.md)) |
-| **Versión documento** | `0.1.0.20261107.0` |
+| **Versión librería**  | `0.3.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-specs-lib/blob/main/docs/CHANGELOG-es.md)) |
+| **Versión documento** | `0.3.0.20261120.0` |
 | **Licencia**          | `Licencia Apache 2.0` |
 | **Autor**             | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repositorio**       | [https://github.com/wui-js/wuijs-specs-lib](https://github.com/wui-js/wuijs-specs-lib) |
@@ -58,23 +58,23 @@ WUI/JS Specs Lib es parte del proyecto WUI/JS, que consta actualmente de 8 repos
 
 | Especificación                 | Versión | Alcance                                                                                     |
 | ------------------------------ |:-------:| ------------------------------------------------------------------------------------------- |
-| `specs-0.1.md`                 | `0.1`  | Cómo se nombran, organizan, versionan, adoptan y aplican las specs.                         |
-| `coding/css-0.1.md`            | `0.1`  | Reglas generales para todo archivo `.css`.                                                  |
-| `coding/css-components-0.1.md` | `0.1`  | Hojas de estilo de clases de componente (`.css`, `.root.css`, hojas complementarias).       |
+| `specs-0.2.md`                 | `0.2`  | Cómo se nombran, organizan, versionan, adoptan y aplican las specs.                         |
+| `coding/css-0.2.md`            | `0.2`  | Reglas generales para todo archivo `.css`.                                                  |
+| `coding/css-components-0.2.md` | `0.2`  | Hojas de estilo de clases de componente (`.css`, `.root.css`, hojas complementarias).       |
 | `coding/go-0.1.md`             | `0.1`  | Reglas generales para todo archivo `.go`.                                                   |
 | `coding/html-0.1.md`           | `0.1`  | Documentos HTML (`.html`) y fragmentos (`.htm`).                                            |
-| `coding/java-0.1.md`           | `0.1`  | Reglas generales para archivos fuente Java (`.java`).                                       |
-| `coding/js-0.1.md`             | `0.1`  | Reglas generales para todo archivo `.js`.                                                   |
-| `coding/js-components-0.1.md`  | `0.1`  | Clases de componente de una librería WUIJS (`{prefix}-{component}-{version}.js`).           |
-| `coding/js-fragments-0.1.md`   | `0.1`  | Clases de fragmento: el `.js` de cada trío `.htm`/`.css`/`.js` que compone una página.      |
-| `coding/js-languages-0.1.md`   | `0.1`  | Archivos de idioma que carga `WUILanguage` (modos `.js` y `.json`).                         |
-| `coding/js-pages-0.1.md`       | `0.1`  | Clases de página: el `.js` de cada página HTML que compone fragmentos.                      |
+| `coding/java-0.2.md`           | `0.2`  | Reglas generales para archivos fuente Java (`.java`).                                       |
+| `coding/js-0.2.md`             | `0.2`  | Reglas generales para todo archivo `.js`.                                                   |
+| `coding/js-components-0.2.md`  | `0.2`  | Clases de componente de una librería WUIJS (`{prefix}-{component}-{version}.js`).           |
+| `coding/js-fragments-0.3.md`   | `0.3`  | Clases de fragmento: el `.js` de cada trío `.htm`/`.css`/`.js` que compone una página.      |
+| `coding/js-languages-0.2.md`   | `0.2`  | Archivos de idioma que carga `WUILanguage` (modos `.js` y `.json`).                         |
+| `coding/js-pages-0.3.md`       | `0.3`  | Clases de página: el `.js` de cada página HTML que compone fragmentos.                      |
 | `coding/json-0.1.md`           | `0.1`  | Archivos JSON escritos a mano: configuraciones, registros, traducciones y fuentes de datos. |
 | `coding/md-0.1.md`             | `0.1`  | Reglas generales para los documentos `.md`.                                                 |
 | `coding/py-0.1.md`             | `0.1`  | Reglas generales para todo archivo `.py`.                                                   |
-| `coding/sh-0.1.md`             | `0.1`  | Scripts de shell (`.sh`), ejecutables y archivos de librería.                               |
+| `coding/sh-0.2.md`             | `0.2`  | Scripts de shell (`.sh`), ejecutables y archivos de librería.                               |
 | `coding/sql-0.1.md`            | `0.1`  | Archivos SQL (`.sql`): consultas, scripts de instalación y migraciones.                     |
-| `coding/swift-0.1.md`          | `0.1`  | Reglas generales para archivos fuente Swift (`.swift`).                                     |
+| `coding/swift-0.2.md`          | `0.2`  | Reglas generales para archivos fuente Swift (`.swift`).                                     |
 | `content/lang-es-0.1.md`       | `0.1`  | Texto en español dirigido al usuario final, en cualquier capa.                              |
 
 <a name="dirmap"></a>
@@ -103,4 +103,4 @@ wuijs-specs-lib/
 
 ## Uso
 
-Cada proyecto referencia la versión de la especificación que adopta (por ejemplo `coding/js-components-0.1.md`) y ejecuta los comandos de su sección Verificación sobre su propio alcance (`{scope}`).
+Cada proyecto referencia la versión de la especificación que adopta (por ejemplo `coding/js-components-0.2.md`) y ejecuta los comandos de su sección Verificación sobre su propio alcance (`{scope}`).

@@ -2,7 +2,7 @@
 
 Reglas generales para archivos fuente Swift (`.swift`).
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/swift-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/swift-0.2.md`.
 
 ## 1. Indentación
 
@@ -110,7 +110,7 @@ Los strings se construyen con interpolación (`"\(name)/\(version)"`), no con `+
 
 ## 9. Comentarios
 
-- Los comentarios siguen `specs-0.1.md` §8. El rótulo es una sola línea sobre un grupo de miembros: `// MARK: -
+- Los comentarios siguen `specs-0.2.md` §8. El rótulo es una sola línea sobre un grupo de miembros: `// MARK: -
   Initialization`.
 - Los atributos dirigidos al compilador (`@objc`, `@unchecked Sendable`) no son comentarios y están permitidos.
 - Sin código comentado.

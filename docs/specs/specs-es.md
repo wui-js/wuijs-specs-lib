@@ -3,7 +3,7 @@
 Especificación general de las specs de WUIJS: cómo se nombran, organizan, versionan, adoptan en un proyecto y aplican.
 Toda otra spec de esta librería presupone esta.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/specs-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/specs-0.2.md`.
 
 ## 1. Propósito
 
@@ -120,7 +120,9 @@ Cada spec de lenguaje define solo la forma que toma su rótulo.
 - Cada spec tiene su propia versión `X.Y`, en su nombre de archivo.
 - Un cambio en el significado de una regla (una regla agregada, eliminada o modificada) crea una versión nueva: el
   archivo anterior se archiva en `legacy/wui-js/specs/` bajo la misma categoría, y el nuevo lo reemplaza en `src/`.
-- Un cambio que no altera el significado de ninguna regla (redacción, erratas, ejemplos) mantiene la versión.
+- Un cambio que no altera el significado de ninguna regla (redacción, erratas, ejemplos) mantiene la versión. Una
+  referencia a otra spec por su nombre versionado no es redacción: cambiar la versión que nombra crea una versión nueva
+  de la spec que la contiene.
 - Cada versión nueva tiene una entrada en el `CHANGELOG` de la librería.
 - La versión de la librería `X.Y.Z` sigue en `X.Y` a la versión más alta de spec; `Z` es el número de modificación.
 
@@ -160,7 +162,7 @@ find src/wui-js/specs -name "*.md" | grep -Ev "/specs-[0-9]+\.[0-9]+\.md$|/(codi
 find src/wui-js/specs -name "*.md" | sed -E 's#^src/wui-js/specs/#docs/specs/#; s#-[0-9]+\.[0-9]+\.md$#-es.md#' | while read f; do [ -f "$f" ] || echo "$f"; done
 
 # §11 — rutas o nombres de repositorio dentro de una spec
-grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.1.md:"
+grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.2.md:"
 ```
 
 ## Revisión manual

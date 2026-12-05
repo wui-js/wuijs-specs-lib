@@ -1,10 +1,10 @@
 # JS languages
 
 Reglas para los archivos de idioma: los archivos que `WUILanguage` carga, en su modo `js` (`.js`) o su modo `json`
-(`.json`). Extienden y restringen `js-0.1`; no lo repiten. No declaran clases, así que de `js-0.1` solo aplican la
+(`.json`). Extienden y restringen `js-0.2`; no lo repiten. No declaran clases, así que de `js-0.2` solo aplican la
 indentación, los saltos de línea y la nomenclatura de identificadores.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-languages-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-languages-0.2.md`.
 
 ## 1. Formato
 

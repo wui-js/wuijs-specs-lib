@@ -1,9 +1,9 @@
 # JavaScript — Componentes
 
 Reglas para las clases de componente de una librería WUIJS: cada archivo `{prefix}-{component}-{version}.js` define una
-clase `{Prefix}{Component}` (ej: `wui-button-0.1.js` define `WUIButton`). Extienden `js-0.1.md` y nunca lo repiten.
+clase `{Prefix}{Component}` (ej: `wui-button-0.1.js` define `WUIButton`). Extienden `js-0.2.md` y nunca lo repiten.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-components-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-components-0.2.md`.
 
 ## 1. Encabezado
 
@@ -141,7 +141,8 @@ acceso directo. La excepción no exime a `#buildHtml()` de §5.
 Orden canónico de los miembros de una clase de componente, en dos tramos: primero lo que la clase ofrece para ser usada
 (datos, accesores, construcción del HTML y los métodos de lectura `get*` y de escritura `set*`), luego su ciclo de vida
 desde `init()`, en orden de ejecución. Es el mismo criterio de `js-fragments` §3. Los miembros que un componente no
-necesita se omiten; el orden relativo de los demás se conserva.
+necesita se omiten; el orden relativo de los demás se conserva. Un método privado con el mismo nombre que uno público va
+inmediatamente después de él y toma su posición (`js-0.2.md` §10).
 
 ```
 [header]
@@ -163,7 +164,9 @@ class {Prefix}{Component} {
 	[9]  #initHtml()
 
 	[10] public element access methods (getElement(), getBox(), ...)
-	[11] private computation methods (#getSelectedOptions(), #getValue(), ..., #setValue())
+	[11] private computation methods (#getSelectedOptions(), #getValue(), ..., #setValue()),
+	     helpers (#getClientX(), ...), then #rafThrottle(), #runTransition(), #cancelTransition(),
+	     #completeTransition()
 	[12] setOptions()
 	[13] #setStyle()
 	[14] init()
@@ -292,6 +295,9 @@ el DOM para encontrar elementos ni registra eventos.
 Cuando la cantidad de elementos depende de hijos ya presentes en el DOM (un indicador por cada `.slide` existente),
 itera esos hijos en vez de verificar claves, y vacía antes el contenedor con `innerHTML = ""` cuando es necesario.
 
+Cualquier otro método privado que crea elementos se nombra `#build{Sustantivo}()` (`#buildButton()`, `#buildOption()`,
+`#buildNodes()`), nunca `#create{Sustantivo}()`, `#make{Sustantivo}()` ni `#render{Sustantivo}()`.
+
 ### [9] `#initHtml()`
 
 Llama a `#loadHtml()` y luego a `#buildHtml()`, sin otra lógica. Un componente sin nada que crear omite `#buildHtml()`,
@@ -302,10 +308,20 @@ y `#initHtml()` llama solo a `#loadHtml()`.
 Devuelven referencias al elemento raíz o a elementos internos (`getElement()`, `getBox()`, `getInput()`). Sin efectos
 secundarios.
 
-### [11] Métodos privados de cálculo
+### [11] Métodos privados de cálculo y auxiliares
 
 Cálculos sobre el estado interno, sin cambios en el DOM (`#getSelectedOptions()`, `#getValue()`, `#getText()`), además
 de escrituras internas de bajo nivel como `#setValue()`.
+
+Un auxiliar (helper) es un método privado que resuelve una operación de apoyo para otros miembros de la clase (leer un
+valor de un evento, resolver una opción desde varias fuentes, controlar un cuadro o una transición) sin conocer la
+estructura que construye el componente. Existe sólo porque se usa desde más de un lugar o porque reemplaza código
+duplicado; un bloque que se usa una vez queda en línea en su método. Es un método privado, nunca una función declarada
+dentro de `init()` u otro método.
+
+Van primero los métodos de cálculo, luego los auxiliares, y cierran el grupo los auxiliares de cuadro y de transición,
+en este orden: `#rafThrottle()` (limita un manejador a una llamada por cuadro de animación), `#runTransition()`,
+`#cancelTransition()` y `#completeTransition()`.
 
 ### [12] `setOptions()`
 
@@ -427,7 +443,10 @@ grep -rcE "this\.#htmlElement([^[:alnum:]_]|$)" {scope} --include="*.js" | awk -
 # §6 — acceso directo a claves de #htmlElements (revisión: fuera del patrón de creación de #buildHtml())
 grep -rnE "this\.#htmlElements\.[[:alnum:]_]+" {scope} --include="*.js"
 
-# §7 — nombres de métodos de estructura con siglas en mayúscula (js-0.1.md §3.1)
+# §7 [8] — métodos privados que crean elementos sin el nombre #build{Sustantivo}()
+grep -rnE "#(create|make|render)[A-Z][[:alnum:]_]*\(" {scope} --include="*.js"
+
+# §7 — nombres de métodos de estructura con siglas en mayúscula (js-0.2.md §3.1)
 grep -rnE "#(load|build|init)HTML\(|#add(HTML|SRC)[[:alnum:]_]*\(" {scope} --include="*.js"
 
 # §8 — mensajes de consola fuera de formato

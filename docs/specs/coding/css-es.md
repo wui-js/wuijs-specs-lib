@@ -4,7 +4,7 @@ Reglas generales para CSS. Aplican a todo archivo `.css` del alcance del proyect
 restringe para un tipo de archivo; la cabecera del archivo, la nomenclatura de las variables de biblioteca o de
 aplicación y las capas donde se declaran las definen las specs de uso.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/css-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/css-0.2.md`.
 
 ## 1. Indentación
 
@@ -161,13 +161,13 @@ Lados en el orden `top → left → right → bottom`:
 
 #### 5.2.5. Disposición del contenido
 
-`flex`, `-webkit-box-orient`, `flex-direction`, `flex-wrap`, `flex-flow`, `flex-grow`, `flex-shrink`, `flex-basis`,
-`align-content`, `align-items`, `align-self`, `justify-content`, `justify-items`, `justify-self`, `place-content`,
-`place-items`, `place-self`, `gap`, `row-gap`, `column-gap`, `order`, `grid`, `grid-column`, `grid-row`, `grid-area`,
-`grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `grid-template`, `grid-auto-columns`,
-`grid-auto-rows`, `grid-auto-flow`, `columns`, `column-count`, `column-rule`, `column-span`, `column-width`,
-`list-style`, `list-style-type`, `list-style-position`, `list-style-image`, `table-layout`, `vertical-align`,
-`caption-side`, `empty-cells`.
+`flex`, `-webkit-box-orient`, `-webkit-box-pack`, `flex-direction`, `flex-wrap`, `flex-flow`, `flex-grow`,
+`flex-shrink`, `flex-basis`, `align-content`, `align-items`, `align-self`, `justify-content`, `justify-items`,
+`justify-self`, `place-content`, `place-items`, `place-self`, `gap`, `row-gap`, `column-gap`, `order`, `grid`,
+`grid-column`, `grid-row`, `grid-area`, `grid-template-columns`, `grid-template-rows`, `grid-template-areas`,
+`grid-template`, `grid-auto-columns`, `grid-auto-rows`, `grid-auto-flow`, `columns`, `column-count`, `column-rule`,
+`column-span`, `column-width`, `list-style`, `list-style-type`, `list-style-position`, `list-style-image`,
+`table-layout`, `vertical-align`, `caption-side`, `empty-cells`.
 
 #### 5.2.6. Tipografía y texto
 
@@ -190,8 +190,8 @@ suficiente; si se encuentra uno, se elimina.
 Cuando una propiedad aún necesita su prefijo, la declaración con prefijo va inmediatamente antes que la estándar. Una
 propiedad con prefijo sin equivalente estándar (`-webkit-tap-highlight-color`) ocupa su lugar en §5.2.
 
-Las propiedades con prefijo sin equivalente estándar son `-webkit-tap-highlight-color`, `-webkit-touch-callout` y
-`-webkit-box-orient`, y `-webkit-line-clamp` junto con `display: -webkit-box`. Un pseudo-elemento con prefijo
+Las propiedades con prefijo sin equivalente estándar son `-webkit-tap-highlight-color`, `-webkit-touch-callout`, `-webkit-box-orient` y
+`-webkit-box-pack`, y `-webkit-line-clamp` junto con `display: -webkit-box`. `-webkit-box-pack` alinea el contenido a lo largo del eje de un `-webkit-box`, algo que `justify-content` no hace en ese display, así que es la única forma de centrar verticalmente un texto limitado por líneas. Un pseudo-elemento con prefijo
 (`::-webkit-scrollbar`, `::-moz-range-thumb`) es un selector, no una propiedad, y esta regla no se le aplica.
 
 ```css
@@ -209,7 +209,7 @@ background-image: linear-gradient(...);
 
 ## 7. Comentarios
 
-Los comentarios siguen `specs-0.1.md` §8. La única forma es una sola línea que nombra una regla, una sección o un
+Los comentarios siguen `specs-0.2.md` §8. La única forma es una sola línea que nombra una regla, una sección o un
 conjunto de reglas relacionadas.
 
 ```css
@@ -240,7 +240,7 @@ grep -rnE "^( {2}| {4})" {scope} --include="*.css"
 find {scope} -name "*.css" | xargs awk 'FNR==1{b=0} /^[ \t]*$/{if(b){print FILENAME":"FNR}; b=1; next} {b=0}'
 
 # §6 — propiedad con prefijo no seguida inmediatamente de su propiedad estándar, o valor con prefijo
-find {scope} -name "*.css" | xargs awk 'FNR==1{if(w!="")print w; w=""} {if(w!=""){if($0 !~ "^[[:space:]]*" s "[[:space:]]*:")print w; w=""}} match($0,/^[[:space:]]*-(webkit|moz|o|ms)-[a-z-]+[[:space:]]*:/){d=substr($0,RSTART,RLENGTH); gsub(/[[:space:]:]/,"",d); if(d !~ /^-webkit-(tap-highlight-color|touch-callout|box-orient|line-clamp)$/){s=d; sub(/^-[a-z]+-/,"",s); w=FILENAME":"FNR}; next} /:[^;{]*[[:space:](]-(webkit|moz|o|ms)-/ && !/display:[[:space:]]*-webkit-box/{print FILENAME":"FNR} END{if(w!="")print w}'
+find {scope} -name "*.css" | xargs awk 'FNR==1{if(w!="")print w; w=""} {if(w!=""){if($0 !~ "^[[:space:]]*" s "[[:space:]]*:")print w; w=""}} match($0,/^[[:space:]]*-(webkit|moz|o|ms)-[a-z-]+[[:space:]]*:/){d=substr($0,RSTART,RLENGTH); gsub(/[[:space:]:]/,"",d); if(d !~ /^-webkit-(tap-highlight-color|touch-callout|box-orient|box-pack|line-clamp)$/){s=d; sub(/^-[a-z]+-/,"",s); w=FILENAME":"FNR}; next} /:[^;{]*[[:space:](]-(webkit|moz|o|ms)-/ && !/display:[[:space:]]*-webkit-box/{print FILENAME":"FNR} END{if(w!="")print w}'
 
 # §7 — comentarios de varias líneas
 find {scope} -name "*.css" | xargs awk 'FNR==1{h=($0 ~ /^\/\*/)} h{if($0 ~ /\*\//)h=0; next} /\/\*/ && !/\*\//{print FILENAME":"FNR}'

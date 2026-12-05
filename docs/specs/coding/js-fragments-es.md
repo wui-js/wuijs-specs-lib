@@ -1,11 +1,11 @@
 # JS fragments
 
 Reglas para las clases de fragmento: el archivo `.js` de cada fragmento, el trío `.htm`/`.css`/`.js` que una página
-compone con `WUIBody`. Extienden y restringen `js-0.1`; no lo repiten. Las clases de página siguen `js-pages-0.1`.
+compone con `WUIBody`. Extienden y restringen `js-0.2`; no lo repiten. Las clases de página siguen `js-pages-0.3`.
 
 Una clase de fragmento es una clase estática: nunca se instancia, y todos sus campos y métodos son `static`.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-fragments-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-fragments-0.3.md`.
 
 ## 1. Homogeneidad
 
@@ -30,6 +30,9 @@ diccionario, nunca entre homónimas.
 |               | `init{Component}()`        | Reinicializa un componente tras una composición externa.         |
 |               | `load()`                   | Llena los valores que pueden cambiar por sesión.                 |
 | Consulta      | `get{Thing}()`             | Retorna un valor o un componente. Sin efectos secundarios.       |
+|               | `getValues()`              | Retorna los valores actuales de los campos que el usuario puede editar.|
+|               | `getValuesChanged()`       | Retorna si esos valores difieren de los guardados.               |
+|               | `getValuesFilled()`        | Retorna si algún campo editable no está vacío.                   |
 | Composición   | `addHtml(html, options)`   | Inyecta markup de otro fragmento en el fragmento anfitrión.      |
 |               | `set{Thing}(value)`        | Fija un valor en un control, sin más consecuencias.              |
 | Apertura      | `open()` / `close()`       | Abre y cierra el modal propio del fragmento.                     |
@@ -60,10 +63,10 @@ Nombres prohibidos por duplicar uno canónico: `enableButton`, `enableButtons`, 
 
 ## 3. Orden de declaración
 
-En dos tramos, **no por visibilidad**: primero lo que la clase ofrece para ser usada (datos, accesores, formateadores y
-los métodos de lectura `get*` y de escritura `set*`), luego su ciclo de vida desde `init()`, en orden de ejecución. Es
-el mismo criterio de `js-components` §7. Las fases que no aplican se omiten; el orden relativo de las que sí aplican
-nunca cambia.
+En dos tramos, **no por visibilidad**: primero lo que la clase ofrece para ser usada (datos, accesores, formateadores,
+los métodos de lectura `get*`, la construcción de su estructura y los métodos de escritura `set*`), luego su ciclo de
+vida desde `init()`, en orden de ejecución. Es el mismo criterio de `js-components` §7. Las fases que no aplican se
+omiten; el orden relativo de las que sí aplican nunca cambia.
 
 ```
 static #{constantes de ruta y de clave}
@@ -76,15 +79,24 @@ set {field}()
 
 #{value}Icon()                            ← formateadores puros usados por los componentes
 #{value}Cell()
+#{value}Text()
+#{value}Label()
 
 get*()                                    ← todos los get, públicos y privados, en un solo bloque
+is*()                                     ← predicados de lectura
+#read{Thing}()                            ← lee el valor de un elemento
 
 addHtml()
+#build{Thing}()                           ← crea elementos, aunque lo llame open() o init()
+#print{Thing}()                           ← escribe datos en la vista
+#fill{Thing}()
+#store{Thing}()                           ← escribe los datos de la vista en el estado
 set{Thing}()
 
 init()                                    ← inicio del ciclo de vida
 init{Component}()
 load()
+#load{Thing}()
 refresh()                                 ← recarga solicitada desde fuera
 
 open()
@@ -92,6 +104,13 @@ close()
 close{Thing}()
 go*()
 select*()
+add*()                                    ← operaciones públicas que invocan otras unidades
+remove*()
+clear()
+next()
+expand*()
+collapse*()
+save*()
 
 #openMessage()
 #open{Thing}()
@@ -105,7 +124,12 @@ select*()
 verify{Thing}()
 #submit()
 #submit{Flow}()
+#send()
 #confirm{Action}()
+#remove{Thing}()                          ← acciones que confirma el usuario
+#save{Thing}()
+#leave()
+#apply{Thing}()
 #download{Thing}()
 
 #onError()
@@ -121,17 +145,23 @@ focus()                                   ← lo llama el padre tras reset() cua
 aun cuando su nombre no comience con `get`/`set`: `static get loadStart()` es un accesor, no una acción de la fase
 `get*`, que agrupa métodos como `getComponent()`.
 
+**`remove*` y `save*` se ubican por visibilidad.** Uno público es una operación que invocan otras unidades y va junto a
+`open()` (§4); uno privado es una rama del flujo de envío y va junto a `#submit()`.
+
+**Todo método tiene un lugar.** Un nombre que no corresponde a ninguna fase de esta lista es un hallazgo: se renombra a
+la familia que describe lo que hace.
+
 Dentro del bloque de envío el orden va del punto de entrada a sus ramas. Cuando el botón dispara `#submit()` y este
 despacha, `#submit()` va primero; cuando el botón dispara `#confirm{Action}()` y ese método termina llamando a
 `#submit()`, `#confirm{Action}()` va primero.
 
 Los campos de estado (banderas que guardan el paso de un callback, la versión de un documento en curso) se declaran
-antes de `#htmlElements`, agrupados sin líneas en blanco entre ellos.
+antes de `#htmlElements`, agrupados sin líneas en blanco entre ellos. `#saved` (§9) es uno de ellos.
 
 Desde `init()`, la lectura de arriba abajo sigue el orden de ejecución: lo que ocurre cuando se importa el fragmento,
 luego cuando se abre, luego cuando se envía, y al final lo que reacciona al resultado. `reset()` cierra el archivo
 porque lleva la clase de vuelta a su punto de partida. Los métodos `get*` forman un solo bloque, sin separar públicos de
-privados, como aplicación directa de §1.
+privados, como aplicación directa de §1: `#getValues()` y `#getValuesChanged()` (§9) pertenecen a él.
 
 ---
 
@@ -178,6 +208,8 @@ static load() {
 	enabledSwitch.activated = user.totpEnabled;
 }
 ```
+
+Un fragmento con detección de cambios (§9) termina `load()` fijando `#saved` y deshabilitando el botón de envío.
 
 ---
 
@@ -338,6 +370,8 @@ Toda clase con un `submit*()` implementa:
 | `#onSuccess(...)`         | Siempre.                                               |
 | `#onInvalid(validations)` | Cuando el `switch (status)` tiene un `case "invalid"`. |
 
+En un fragmento con detección de cambios (§9), `#onSuccess` renueva `#saved`.
+
 Está prohibido llamar a `#openMessage()` desde el flujo de envío: el envío delega en la tríada, y la tríada decide qué
 mensaje mostrar. Un `#submit()` que llama directamente a `#openMessage("error")` impide que otra rama de envío reutilice
 la misma reacción.
@@ -397,9 +431,52 @@ jerarquía lo lleva. Un fragmento montado dentro de otro se nombra con el nombre
 (`any-home-profile` › `any-home-profile-menu`), y un fragmento con más de un padre no nombra a ninguno de ellos.
 
 La naturaleza del elemento vive en el `id` de su entrada de composición (`profileGeneralForm`), que es idéntico al `id`
-de la raíz del `.htm` y termina en `Section`, `Form`, `Fieldset`, `Modal`, `Panel`, `View`, `Button` o `Script`. Un
-`Section` acepta `<section>`, `<header>` o `<footer>` como raíz; los demás, la etiqueta del mismo nombre (`Modal`,
-`Panel` y `View` son `<div>`).
+de la raíz del `.htm` y termina en `Section`, `Form`, `Fieldset`, `Modal`, `Page`, `Panel`, `View`, `Button` o
+`Script`. Un `Section` acepta `<section>`, `<header>` o `<footer>` como raíz; los demás, la etiqueta del mismo nombre
+(`Modal`, `Page`, `Panel` y `View` son `<div>`).
+
+---
+
+## 9. Detección de cambios
+
+Un fragmento que edita un registro ya guardado habilita su botón de envío solo mientras los valores difieren de los
+guardados. Enviar valores sin cambios manda una solicitud que no escribe nada nuevo, y el servidor puede igualmente
+registrarla.
+
+Aplica a un fragmento con botón de envío cuyos campos se cargan desde un registro guardado. Un fragmento que crea o
+edita toma el formulario vacío como base cuando crea.
+
+Un fragmento que ejecuta una acción sobre campos que parten vacíos (un cambio de contraseña) no tiene un registro
+guardado con que comparar. Su botón parte deshabilitado y se habilita mientras algún campo editable no esté vacío, con
+`#getValuesFilled()` en lugar de `#getValuesChanged()`: retorna `true` cuando algún campo no está vacío, se llama desde
+el `input` de cada campo, y `reset()` deja el botón deshabilitado de nuevo.
+
+No aplica a un formulario de acceso, porque el autocompletado del navegador puede llenar sus campos sin disparar `input`
+y el botón quedaría deshabilitado, ni a un fragmento sin botón.
+
+El fragmento declara, antes de `init()` (§3):
+
+```js
+static #saved = "";
+
+static #getValues() {
+	const { form } = this.#wuiComponents;
+	return { name: form.getValue("name").trim() };
+}
+
+static #getValuesChanged() {
+	return JSON.stringify(this.#getValues()) !== this.#saved;
+}
+```
+
+- `#getValues()` retorna cada campo que el usuario puede editar, con el texto recortado, y nada más: ningún campo oculto
+  ni campo que el usuario no pueda cambiar.
+- `load()` asigna los campos, luego `#saved = JSON.stringify(this.#getValues())` y `#enableSubmitButton(false)`, en ese
+  orden: un evento de cambio disparado al asignar un valor no debe dejar el botón habilitado.
+- Cada campo editable llama a `this.#enableSubmitButton(this.#getValuesChanged())`: `input` en los campos de texto, el
+  callback de cambio en el constructor de switches y selectpickers.
+- `#onSuccess` renueva `#saved`, para que un formulario que sigue abierto no ofrezca guardar lo recién guardado.
+- Tras un envío fallido el botón se habilita de nuevo: los valores siguen difiriendo de los guardados.
 
 ---
 
@@ -424,3 +501,4 @@ find {scope} -path "*/fragments/*" -name "*.js" | awk -F/ '{d=$(NF-1); f=$NF; su
 - §5: el límite entre `init()` y `load()`.
 - §7.5: presencia de la tríada de reacción.
 - §8: `id` de composición igual al `id` de la raíz del `.htm`, con un sufijo y una etiqueta raíz aceptados.
+- §9: todo fragmento que edita un registro guardado detecta cambios; ninguno sin estado guardado lo hace.

@@ -4,7 +4,7 @@ Reglas generales para JavaScript. Aplican a todo archivo `.js` del alcance del p
 extiende o restringe para un tipo de archivo; la cabecera del archivo, cuando un tipo de archivo la tiene, la define su
 spec de uso.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/js-0.2.md`.
 
 ## 1. Indentación
 
@@ -140,10 +140,10 @@ static getProperty(name) { ... }
 static setLang(lang, onLoad) { ... }
 static goPage(target) { ... }
 static goBack() { ... }
-static #signinProvider(provider) { ... }
+static selectPlan(plan) { ... }
 
 // incorrecto: sustantivo antes del verbo
-static #providerSignin(provider) { ... }
+static planSelect(plan) { ... }
 
 // incorrecto: no es un verbo
 static back() { ... }
@@ -312,6 +312,57 @@ isSelected ? element.classList.add("selected") : element.classList.remove("selec
 
 ---
 
+## 9. Propiedades abreviadas
+
+Una propiedad de un literal de objeto cuyo valor es una variable del mismo nombre se escribe en forma abreviada.
+
+```js
+// correcto
+const options = { onClose };
+Date.prototype.wuiSetDefaults({ dateFormat, timeFormat, datetimeFormat: `${dateFormat} ${timeFormat}` });
+
+// incorrecto
+const options = { onClose: onClose };
+Date.prototype.wuiSetDefaults({ dateFormat: dateFormat, timeFormat: timeFormat });
+```
+
+---
+
+## 10. Miembros público y privado con el mismo nombre
+
+Un método privado con el mismo nombre que uno público va inmediatamente después de él, sin otro método entre ambos. El par
+ocupa la posición que la estructura de la clase asigna al método público.
+
+```js
+// correcto
+addOption(option) {
+	...
+}
+
+#addOption(option) {
+	...
+}
+
+removeOption(id) {
+	...
+}
+
+// incorrecto
+#addOption(option) {
+	...
+}
+
+addOption(option) {
+	...
+}
+```
+
+El método público va primero porque es el punto de entrada y el que se ejecuta primero; el privado es su paso o su
+implementación, así que la clase se lee desde lo que ofrece hasta cómo lo hace. Un método privado que sirve a uno público
+con otro nombre sigue el orden de su propio rol, no esta regla.
+
+---
+
 ## Verificación
 
 ```bash
@@ -332,6 +383,12 @@ grep -rnE "(^|[^[:alnum:]_])typeof[[:space:]]+[^([:space:]]" {scope} --include="
 
 # §8 — add()/remove() de la misma clase en las ramas de un mismo if/else o ternario
 find {scope} -name "*.js" | xargs awk 'FNR==1{p1=p2=p3=""} match($0,/classList\.(add|remove)\("[^"]+"\)/){s=substr($0,RSTART,RLENGTH); t=s; sub(/classList\.(add|remove)/,"",t); t="classList." (s ~ /\.add/ ? "remove" : "add") t; w=p1 "\n" p2 "\n" p3; if ((index(w,t) && w ~ /}[[:space:]]*else[[:space:]]*\{/) || (index($0,t) && $0 ~ /\?/)) print FILENAME":"FNR} {p3=p2; p2=p1; p1=$0}'
+
+# §9 — propiedades escritas como clave: clave
+grep -rnE "([{,][[:space:]]*|^[[:space:]]+)([A-Za-z_$][A-Za-z0-9_$]*): \2[[:space:]]*(,|}|$)" {scope} --include="*.js"
+
+# §10 — método privado que no está inmediatamente después del público del mismo nombre
+find {scope} -name "*.js" | xargs awk 'function flush(  n) {for (n in pub) if (n in prv && prv[n] != pub[n] + 1) print last":"pl[n]; delete pub; delete prv; delete pl} FNR==1{if (NR>1) flush(); last=FILENAME; i=0} match($0,/^\t(static )?#?[A-Za-z_$][A-Za-z0-9_$]*\(.*\) \{$/){s=$0; sub(/^\t(static )?/,"",s); sub(/\(.*/,"",s); i++; if (substr(s,1,1)=="#") {prv[substr(s,2)]=i; pl[substr(s,2)]=FNR} else pub[s]=i} END{flush()}'
 ```
 
 ## Revisión manual
@@ -343,3 +400,4 @@ find {scope} -name "*.js" | xargs awk 'FNR==1{p1=p2=p3=""} match($0,/classList\.
 - §5: orden de las declaraciones dentro de cada bloque.
 - §7: callbacks envueltos sin necesidad.
 - §8: clases condicionales asignadas con `if`/`else` cuyos `add()` y `remove()` están a más de 3 líneas, o con nombres de clase variables. Una cadena `else if` con más de dos resultados no es una violación.
+- §10: un método privado con el mismo nombre que uno público es un paso de él; el que hace otro trabajo se renombra.

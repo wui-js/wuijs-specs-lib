@@ -1,10 +1,10 @@
 # CSS — Componentes
 
 Reglas para las hojas de estilo de las clases de componente de una librería WUIJS: `{prefix}-{component}-{version}.css`,
-`{prefix}-{component}-{version}.root.css` y las hojas complementarias de un componente. Extienden `css-0.1.md` y nunca
+`{prefix}-{component}-{version}.root.css` y las hojas complementarias de un componente. Extienden `css-0.2.md` y nunca
 lo repiten.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/css-components-0.1.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/coding/css-components-0.2.md`.
 
 ## 1. Encabezado
 
@@ -66,7 +66,7 @@ iframe {
 
 ## 4. Orden de las reglas
 
-La estructura que sigue `css-0.1.md` §4 es la estructura HTML del componente: el elemento raíz y luego sus hijos en el
+La estructura que sigue `css-0.2.md` §4 es la estructura HTML del componente: el elemento raíz y luego sus hijos en el
 orden en que la clase los construye (el orden de sus `#htmlElements`).
 
 La hoja `.root.css` queda exenta del orden de reglas, ya que contiene un único bloque `:root`.
@@ -124,7 +124,7 @@ Los valores que un proyecto puede personalizar son variables de librería, decla
 ## 6. Variables locales
 
 Una variable local es una propiedad personalizada cuyo nombre no tiene prefijo de librería (`--button-radius`). Se
-declara dentro de una regla como primera declaración (`css-0.1.md` §5.1) y sirve solo a esa regla y a sus descendientes.
+declara dentro de una regla como primera declaración (`css-0.2.md` §5.1) y sirve solo a esa regla y a sus descendientes.
 
 - Su nombre va en kebab-case y comienza con una palabra del componente (`--button-radius`, `--box-filter`).
 - Un valor que un proyecto debería poder personalizar es una variable de librería (§5), no una local.
