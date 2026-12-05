@@ -4,7 +4,7 @@
 
 # Registro de Cambios
 
-## [v0.3.0] - 2026-12-04
+## [v0.3.0] - 2026-12-05
 
 Características:
 
