@@ -4,6 +4,13 @@
 
 # Change Log
 
+## [v0.4.0] - 2026-12-08
+
+Features:
+
+1. Added `release/versioning` spec `0.1`: the library version is `MAJOR.MINOR.PATCH` (Semantic Versioning) and describes the public contract of the package; the unit version `X.Y` is independent (§1); definition of the public contract (§2); increment levels decided by the change to the contract (§3); major version zero only for initial development (§4); dependencies between libraries in `peerDependencies` with range `^{major}.{minor}.0`, never in `dependencies`, acyclic (§5); runtime check with `static requires` (§6); deprecation, `Breaking changes` section and annotated tags (§7).
+2. Updated `specs` spec to `0.3`: new `release/` category with `{topic}-{version}.md` files (§2, §3); the library version follows `release/versioning-0.1.md` and no longer follows the highest spec version (§9); the §3 verification accepts `release/`.
+
 ## [v0.3.0] - 2026-12-05
 
 Features:

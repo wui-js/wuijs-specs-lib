@@ -4,6 +4,13 @@
 
 # Registro de Cambios
 
+## [v0.4.0] - 2026-12-08
+
+Características:
+
+1. Se agregó spec `release/versioning` `0.1`: la versión de librería es `MAJOR.MINOR.PATCH` (Semantic Versioning) y describe el contrato público del paquete; la versión de unidad `X.Y` es independiente (§1); definición del contrato público (§2); niveles de incremento según el cambio en el contrato (§3); versión major cero solo para el desarrollo inicial (§4); dependencias entre librerías en `peerDependencies` con rango `^{major}.{minor}.0`, nunca en `dependencies`, acíclicas (§5); verificación en ejecución con `static requires` (§6); deprecación, sección `Breaking changes` y tags anotados (§7).
+2. Se actualizó spec `specs` a `0.3`: nueva categoría `release/` con archivos `{topic}-{version}.md` (§2, §3); la versión de la librería sigue `release/versioning-0.1.md` y deja de seguir la versión más alta de spec (§9); la verificación de §3 acepta `release/`.
+
 ## [v0.3.0] - 2026-12-05
 
 Características:

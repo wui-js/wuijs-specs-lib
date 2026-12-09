@@ -3,13 +3,13 @@
 Especificación general de las specs de WUIJS: cómo se nombran, organizan, versionan, adoptan en un proyecto y aplican.
 Toda otra spec de esta librería presupone esta.
 
-> Traducción de lectura. El texto normativo es `src/wui-js/specs/specs-0.2.md`.
+> Traducción de lectura. El texto normativo es `src/wui-js/specs/specs-0.3.md`.
 
 ## 1. Propósito
 
-Las specs definen cómo se escribe el código y el contenido dirigido al usuario en cualquier proyecto WUIJS. Son
-universales: un proyecto nuevo las adopta sin modificarlas. Las reglas que solo tienen sentido dentro de un proyecto
-viven en ese proyecto, no aquí.
+Las specs definen cómo se escribe el código y el contenido dirigido al usuario, y cómo se publican las librerías, en
+cualquier proyecto WUIJS. Son universales: un proyecto nuevo las adopta sin modificarlas. Las reglas que solo tienen
+sentido dentro de un proyecto viven en ese proyecto, no aquí.
 
 ---
 
@@ -21,12 +21,15 @@ src/wui-js/specs/
 ├── coding/
 │   ├── {language}-{version}.md
 │   └── {language}-{use}-{version}.md
-└── content/
-    └── {language}-{version}.md
+├── content/
+│   └── {language}-{version}.md
+└── release/
+    └── {topic}-{version}.md
 ```
 
 - `coding/` contiene las reglas para escribir código, un lenguaje por archivo.
 - `content/` contiene las reglas para el texto dirigido al usuario, un idioma por archivo (ej: `lang-es`).
+- `release/` contiene las reglas para publicar librerías, un tema por archivo (ej: `versioning`).
 
 ---
 
@@ -42,6 +45,8 @@ src/wui-js/specs/
   `.html` y `.htm`).
 - `{use}` es una palabra o frase en kebab-case, en plural cuando nombra un tipo de archivo (`fragments`, `pages`,
   `components`).
+- `{topic}-{version}.md`: reglas de un aspecto de la publicación de una librería. `{topic}` es una palabra o frase en
+  kebab-case que nombra ese aspecto (`versioning`).
 - `{version}` es `X.Y` (ver §9).
 
 ---
@@ -124,7 +129,9 @@ Cada spec de lenguaje define solo la forma que toma su rótulo.
   referencia a otra spec por su nombre versionado no es redacción: cambiar la versión que nombra crea una versión nueva
   de la spec que la contiene.
 - Cada versión nueva tiene una entrada en el `CHANGELOG` de la librería.
-- La versión de la librería `X.Y.Z` sigue en `X.Y` a la versión más alta de spec; `Z` es el número de modificación.
+- La versión de la librería sigue `release/versioning-0.1.md`. El contrato de esta librería es el conjunto de specs de
+  `src/`: una spec eliminada es MAJOR, una spec nueva o una versión nueva de spec es MINOR, y un cambio que mantiene
+  todas las versiones es PATCH.
 
 ---
 
@@ -156,13 +163,13 @@ En las traducciones, estas secciones se titulan `Verificación` y `Revisión man
 
 ```bash
 # §3 — nombres de archivo de spec fuera de convención
-find src/wui-js/specs -name "*.md" | grep -Ev "/specs-[0-9]+\.[0-9]+\.md$|/(coding|content)/[a-z]+(-[a-z]+)*-[0-9]+\.[0-9]+\.md$"
+find src/wui-js/specs -name "*.md" | grep -Ev "/specs-[0-9]+\.[0-9]+\.md$|/(coding|content|release)/[a-z]+(-[a-z]+)*-[0-9]+\.[0-9]+\.md$"
 
 # §10 — traducciones al español faltantes
 find src/wui-js/specs -name "*.md" | sed -E 's#^src/wui-js/specs/#docs/specs/#; s#-[0-9]+\.[0-9]+\.md$#-es.md#' | while read f; do [ -f "$f" ] || echo "$f"; done
 
 # §11 — rutas o nombres de repositorio dentro de una spec
-grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.2.md:"
+grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.3.md:"
 ```
 
 ## Revisión manual

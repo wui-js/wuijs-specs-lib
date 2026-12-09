@@ -7,8 +7,8 @@
 |                      | |
 | -------------------- | --- |
 | **Library name**     | `wuijs-specs-lib` |
-| **Library version**  | `0.3.0` ([Change Log](https://github.com/wui-js/wuijs-specs-lib/blob/main/docs/CHANGELOG-en.md)) |
-| **Document version** | `0.3.0.20261120.0` |
+| **Library version**  | `0.4.0` ([Change Log](https://github.com/wui-js/wuijs-specs-lib/blob/main/docs/CHANGELOG-en.md)) |
+| **Document version** | `0.4.0.20261208.0` |
 | **License**          | `Apache License 2.0` |
 | **Author**           | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repository**       | [https://github.com/wui-js/wuijs-specs-lib](https://github.com/wui-js/wuijs-specs-lib) |
@@ -27,7 +27,7 @@
 
 ## Overview
 
-WUI/JS Specs Lib is a versioned library of universal code and content specifications, shared by all WUI/JS projects. Libraries and applications adopt a specific version of each specification.
+WUI/JS Specs Lib is a versioned library of universal code, content and release specifications, shared by all WUI/JS projects. Libraries and applications adopt a specific version of each specification.
 
 <a name="project"></a>
 
@@ -58,7 +58,7 @@ WUI/JS Specs Lib is part of the WUI/JS project, which currently consists of 8 re
 
 | Specification                  | Version | Scope                                                                            |
 | ------------------------------ |:-------:| -------------------------------------------------------------------------------- |
-| `specs-0.2.md`                 | `0.2`  | How specs are named, organized, versioned, adopted and applied.                  |
+| `specs-0.3.md`                 | `0.3`  | How specs are named, organized, versioned, adopted and applied.                  |
 | `coding/css-0.2.md`            | `0.2`  | General rules for every `.css` file.                                             |
 | `coding/css-components-0.2.md` | `0.2`  | Style sheets of component classes (`.css`, `.root.css`, complementary sheets).   |
 | `coding/go-0.1.md`             | `0.1`  | General rules for every `.go` file.                                              |
@@ -76,6 +76,7 @@ WUI/JS Specs Lib is part of the WUI/JS project, which currently consists of 8 re
 | `coding/sql-0.1.md`            | `0.1`  | SQL files (`.sql`): queries, installation scripts and migrations.                |
 | `coding/swift-0.2.md`          | `0.2`  | General rules for Swift source files (`.swift`).                                 |
 | `content/lang-es-0.1.md`       | `0.1`  | Spanish text addressed to the end user, in any layer.                            |
+| `release/versioning-0.1.md`    | `0.1`  | Library and unit versions, public contract and dependencies between libraries.   |
 
 <a name="dirmap"></a>
 
@@ -95,8 +96,10 @@ wuijs-specs-lib/
             ├── coding/
             │   ├── {language}-{v}.md
             │   └── {language}-{usage}-{v}.md
-            └── content/
-                └── lang-{language}-{v}.md
+            ├── content/
+            │   └── lang-{language}-{v}.md
+            └── release/
+                └── {topic}-{v}.md
 ```
 
 <a name="usage"></a>
